@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANCOUVER Signature</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #000;
+    background: #fff;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
+  }
+  nav { display: flex; gap: 28px; align-items: center; font-size: 14px; letter-spacing: 1px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid #000;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-family: "Georgia", serif;
+  }
+  .cart-btn { font-size: 18px; cursor: pointer; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    padding: 80px 40px 40px;
+    gap: 40px;
+    align-items: center;
+    min-height: 70vh;
+    position: relative;
+  }
+  .hero-left h1 {
+    font-size: 72px;
+    line-height: 0.95;
+    color: #1E4DB7;
+    font-weight: 900;
+  }
+  .hero-left .sub {
+    color: #1E4DB7;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 4px;
+  }
+  .hero-left .meta {
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #555;
+  }
+  .shop-btn {
+    display: inline-block;
+    border: 2px solid #1E4DB7;
+    color: #1E4DB7;
+    padding: 12px 28px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 28px;
+    cursor: pointer;
+    background: transparent;
+    text-transform: uppercase;
+  }
+  .shop-btn:hover { background: #1E4DB7; color: #fff; }
+  .hero-center {
+    position: relative;
+    height: 560px;
+    background: linear-gradient(135deg, #e8ecf5, #dde1ea);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .hero-center .model {
+    width: 90%; height: 85%;
+    background: linear-gradient(180deg, #cfd4e0, #a9aebc);
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  }
+  .hero-center .script-overlay {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 52px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .hero-right {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.9;
+    max-width: 240px;
+    justify-self: end;
+  }
+  .hero-right strong {
+    display: block;
+    color: #1E4DB7;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .hero-right small {
+    display: block;
+    color: #000;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  /* MARQUEE */
+  .marquee {
+    background: #1E4DB7;
+    color: #fff;
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+  .marquee span { display: inline-block; padding: 0 20px; }
+
+  /* GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr;
+    grid-template-rows: 280px 260px;
+    gap: 14px;
+    padding: 40px;
+    border-top: 1px solid #1E4DB7;
+  }
+  .grid-card {
+    border: 1px solid #1E4DB7;
+    padding: 18px;
+    background: #fff;
+    position: relative;
+  }
+  .grid-card h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #1E4DB7;
+    font-weight: 700;
+  }
+  .grid-card .plus {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 32px; height: 32px;
+    background: #1E4DB7;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .card-img {
+    width: 100%;
+    height: 180px;
+    margin-top: 12px;
+  }
+
+  /* ABOUT / BRAND */
+  .brand {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 80px 40px;
+    align-items: center;
+  }
+  .brand-img {
+    height: 480px;
+    background: #f4f2eb;
+    position: relative;
+  }
+  .brand-img .cap-thumb {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 240px; height: 160px;
+    background: #e8dfc4;
+    border-radius: 4px;
+  }
+  .brand-text h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+  .brand-text h2 .blue { color: #1E4DB7; }
+  .brand-text p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 24px;
+  }
+  .brand-text .script {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 30px;
+    color: #000;
+    margin-bottom: 16px;
+  }
+
+  /* FEATURED */
+  .featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 80px 40px;
+    border-top: 1px solid #eee;
+  }
+  .featured-text .item-name {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 36px;
+    margin: 10px 0 20px;
+  }
+  .featured-img {
+    height: 520px;
+    background: #e5e5e5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: #fff;
+    padding: 60px 40px 30px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 40px;
+    font-size: 12px;
+  }
+  footer h4 {
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 16px;
+    color: #aaa;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 8px; }
+  footer ul li a:hover { color: #1E4DB7; }
+  .footer-logo {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Georgia", serif;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#">HOME</a><a href="#">ABOUT</a><a href="#">SHOP</a><a href="#">CONTACT</a>
+    </nav>
+    <div class="logo" aria-hidden="true">V</div>
+    <div class="cart-btn" aria-label="cart">&#9112;</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>LOREM<br>IPS</h1>
+      <div class="shop-btn" role="button" tabindex="0">Shop Now</div>
+      <p class="meta">EST. 2025</p>
+    </div>
+    <div class="hero-center">
+      <div class="model" aria-label="model image"></div>
+      <div class="script-overlay">Signature</div>
+    </div>
+    <div class="hero-right">
+      <strong>VAN</strong>
+      <small>COUVER</small>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Labore et dolore magna aliqua. Ut enim ad minim.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span>
+  </div>
+
+  <section class="product-grid">
+    <div class="grid-card">
+      <h3>/ PRODUCT A</h3>
+      <div class="card-img" style="background:#f5f5f5"></div>
+      <div class="plus">+</div>
+    </div>
+    <div class="grid-card">
+      <h3>/ PRODUCT B</h3>
+      <div class="card-img" style="background:#f5f5f5"></div>
+      <div class="plus">+</div>
+    </div>
+    <div class="grid-card">
+      <h3>/ PRODUCT C</h3>
+      <div class="card-img" style="background:#f5f5f5"></div>
+      <div class="plus">+</div>
+    </div>
+    <div class="grid-card">
+      <h3>/ QUALITY</h3>
+      <div class="card-img" style="background:#e8dfc4"></div>
+      <div class="plus">+</div>
+    </div>
+    <div class="grid-card">
+      <h3>/ LOOKBOOK</h3>
+      <div class="card-img" style="background:#222"></div>
+      <div class="plus">+</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span>
+  </div>
+
+  <section class="brand">
+    <div class="brand-img"><div class="cap-thumb"></div></div>
+    <div class="brand-text">
+      <h2><span class="blue">BRAND</span> STORY</h2>
+      <p>Le Petit Bleu CAFÉ. Vancouver에서 시작된 감성을 담아, 일상에 스며드는 심플함을 전달합니다.</p>
+      <div class="script">VANCOUVER<br>Signature</div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+      <div class="shop-btn" role="button" tabindex="0">Shop Now</div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="featured-text">
+      <h2>FEATURED<span style="color:#1E4DB7;float:right">LOOKS</span></h2>
+      <div class="item-name">New Arrival</div>
+      <p style="font-size:13px;color:#444;line-height:1.8">
+        이번 시즌의 핵심 아이템을 만나보세요. 모던 클래식의 감성을 한 벌에 담았습니다.
+      </p>
+    </div>
+    <div class="featured-img" aria-label="featured model"></div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-logo">V</div>
+      <p style="color:#aaa;line-height:1.7;margin-top:10px">Vancouver Signature<br>© 2025 All rights reserved.</p>
+    </div>
+    <div>
+      <h4>STORIES</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <ul>
+        <li>Le Petit Bleu CAFÉ</li>
+        <li>Vancouver, BC</li>
+        <li>(604) 000-0000</li>
+        <li>hello@vancouver.ca</li>
+      </ul>
+    </div>
+    <div>
+      <h4>SOCIALS</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Phone</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
