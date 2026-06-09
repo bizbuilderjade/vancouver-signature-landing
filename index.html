@@ -1,383 +1,530 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VANCOUVER Signature</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>밴쿠버 시그니처 | VANCOUVER Signature</title>
 <style>
+  :root {
+    --blue: #1E4DB7;
+    --ink: #1A1C1E;
+    --muted: #6B7280;
+    --bg: #FFFFFF;
+    --bg-soft: #F6F7F9;
+    --border: #E5E7EB;
+    --max: 1200px;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: #000;
-    background: #fff;
-    overflow-x: hidden;
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
   }
   a { text-decoration: none; color: inherit; }
-  img { display: block; max-width: 100%; }
 
   /* HEADER */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 40px;
-    border-bottom: 1px solid #f0f0f0;
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.85);
+    backdrop-filter: saturate(140%) blur(12px);
     position: sticky;
     top: 0;
-    background: #fff;
-    z-index: 100;
+    z-index: 50;
   }
-  nav { display: flex; gap: 28px; align-items: center; font-size: 14px; letter-spacing: 1px; }
-  .logo {
-    width: 42px; height: 42px; border-radius: 50%;
-    border: 1px solid #000;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-family: "Georgia", serif;
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
   }
-  .cart-btn { font-size: 18px; cursor: pointer; }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 66px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-mark {
+    width: 40px; height: 40px; border: 2px solid var(--ink);
+    display: grid; place-items: center; font-weight: 800;
+    border-radius: 50%; font-family: Georgia, serif;
+  }
+  .brand-name {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+  .global-nav {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+  .global-nav a:hover { color: var(--blue); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 10px 18px;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: .15s ease;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #163ea3; border-color: #163ea3; color: #fff; }
 
   /* HERO */
   .hero {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr 1fr;
-    padding: 80px 40px 40px;
-    gap: 40px;
-    align-items: center;
-    min-height: 70vh;
-    position: relative;
+    padding: 88px 0 96px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #FBFBFD 0%, #ffffff 100%);
   }
-  .hero-left h1 {
-    font-size: 72px;
-    line-height: 0.95;
-    color: #1E4DB7;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: 58px;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
     font-weight: 900;
   }
-  .hero-left .sub {
-    color: #1E4DB7;
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: 4px;
+  .hero-title .blue { color: var(--blue); }
+  .hero-lead {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 520px;
   }
-  .hero-left .meta {
-    margin-top: 24px;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #555;
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
   }
-  .shop-btn {
-    display: inline-block;
-    border: 2px solid #1E4DB7;
-    color: #1E4DB7;
-    padding: 12px 28px;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-top: 28px;
-    cursor: pointer;
-    background: transparent;
-    text-transform: uppercase;
-  }
-  .shop-btn:hover { background: #1E4DB7; color: #fff; }
-  .hero-center {
+  .hero-visual {
     position: relative;
-    height: 560px;
-    background: linear-gradient(135deg, #e8ecf5, #dde1ea);
-    display: flex; align-items: flex-end; justify-content: center;
+    aspect-ratio: 4/3;
+    background:
+      linear-gradient(135deg, #EAF0FB 0%, #D5DDEF 100%);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: end;
+    padding: 28px;
+    overflow: hidden;
   }
-  .hero-center .model {
-    width: 90%; height: 85%;
-    background: linear-gradient(180deg, #cfd4e0, #a9aebc);
-    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
-  }
-  .hero-center .script-overlay {
+  .hero-visual::before {
+    content: "";
     position: absolute;
-    top: 38%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(-6deg);
-    font-family: "Georgia", serif;
-    font-style: italic;
-    font-size: 52px;
-    color: #fff;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
-    pointer-events: none;
-    white-space: nowrap;
+    right: -40px; top: -40px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle at 30% 30%, rgba(30,77,183,.18), transparent 60%);
   }
-  .hero-right {
-    font-size: 11px;
-    color: #555;
-    line-height: 1.9;
-    max-width: 240px;
-    justify-self: end;
+  .hero-meta {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
   }
-  .hero-right strong {
-    display: block;
-    color: #1E4DB7;
-    font-size: 52px;
-    line-height: 1;
-    margin-bottom: 12px;
+
+  /* SECTION COMMONS */
+  .section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+  .section-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* SERVICES */
+  .services {
+    background: #fff;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service-card {
+    border: 1px solid var(--border);
+    padding: 28px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .service-card .label {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .service-card .name {
+    font-size: 22px;
     font-weight: 800;
   }
-  .hero-right small {
-    display: block;
-    color: #000;
-    font-size: 28px;
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-    font-weight: 700;
-  }
-
-  /* MARQUEE */
-  .marquee {
-    background: #1E4DB7;
-    color: #fff;
-    padding: 14px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    font-size: 12px;
-    letter-spacing: 4px;
-  }
-  .marquee span { display: inline-block; padding: 0 20px; }
-
-  /* GRID */
-  .product-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr 0.8fr;
-    grid-template-rows: 280px 260px;
-    gap: 14px;
-    padding: 40px;
-    border-top: 1px solid #1E4DB7;
-  }
-  .grid-card {
-    border: 1px solid #1E4DB7;
-    padding: 18px;
-    background: #fff;
-    position: relative;
-  }
-  .grid-card h3 {
+  .service-card .text {
     font-size: 14px;
-    letter-spacing: 2px;
-    color: #1E4DB7;
-    font-weight: 700;
-  }
-  .grid-card .plus {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    width: 32px; height: 32px;
-    background: #1E4DB7;
-    color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-  }
-  .card-img {
-    width: 100%;
-    height: 180px;
-    margin-top: 12px;
+    color: var(--muted);
+    line-height: 1.7;
   }
 
-  /* ABOUT / BRAND */
-  .brand {
+  /* ABOUT */
+  .about {
+    background: var(--bg-soft);
+  }
+  .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    padding: 80px 40px;
+    gap: 48px;
     align-items: center;
   }
-  .brand-img {
-    height: 480px;
-    background: #f4f2eb;
-    position: relative;
+  .about-media {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #EAE5D9, #DAD3C4);
+    border: 1px solid var(--border);
   }
-  .brand-img .cap-thumb {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 240px; height: 160px;
-    background: #e8dfc4;
-    border-radius: 4px;
-  }
-  .brand-text h2 {
-    font-size: 28px;
+  .about-body h3 {
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-  }
-  .brand-text h2 .blue { color: #1E4DB7; }
-  .brand-text p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #444;
-    margin-bottom: 24px;
-  }
-  .brand-text .script {
-    font-family: "Georgia", serif;
-    font-style: italic;
-    font-size: 30px;
-    color: #000;
     margin-bottom: 16px;
   }
-
-  /* FEATURED */
-  .featured {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    padding: 80px 40px;
-    border-top: 1px solid #eee;
+  .about-body h3 em {
+    color: var(--blue);
+    font-style: normal;
   }
-  .featured-text .item-name {
-    font-family: "Georgia", serif;
+  .about-body .script {
+    font-family: Georgia, serif;
     font-style: italic;
     font-size: 36px;
-    margin: 10px 0 20px;
+    margin: 18px 0 12px;
+    letter-spacing: -0.5px;
   }
-  .featured-img {
-    height: 520px;
-    background: #e5e5e5;
+  .about-body p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* NEWS */
+  .news-list {
+    border-top: 1px solid var(--border);
+  }
+  .news-item {
+    display: grid;
+    grid-template-columns: 110px 1fr 160px;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .news-item .date {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .news-item .title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .news-item .tag {
+    font-size: 12px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    justify-self: end;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 40px;
+  }
+  .contact-card {
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+  .contact-card h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+  .contact-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #374151;
   }
 
   /* FOOTER */
-  footer {
-    background: #111;
-    color: #fff;
-    padding: 60px 40px 30px;
+  .site-footer {
+    padding: 60px 0 28px;
+    background: #0B0F19;
+    color: #E5E7EB;
+  }
+  .footer-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr 1fr;
     gap: 40px;
-    font-size: 12px;
   }
-  footer h4 {
-    letter-spacing: 3px;
+  .footer-grid h5 {
     font-size: 11px;
-    margin-bottom: 16px;
-    color: #aaa;
+    letter-spacing: 3px;
+    color: #9CA3AF;
+    margin-bottom: 14px;
   }
-  footer ul { list-style: none; }
-  footer ul li { margin-bottom: 8px; }
-  footer ul li a:hover { color: #1E4DB7; }
-  .footer-logo {
-    width: 56px; height: 56px; border-radius: 50%;
-    border: 1px solid #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Georgia", serif;
-    margin-bottom: 16px;
+  .footer-grid ul { list-style: none; }
+  .footer-grid ul li + li { margin-top: 8px; }
+  .footer-grid ul li a:hover { color: #fff; }
+  .footer-mark {
+    width: 52px; height: 52px; border: 1px solid #fff;
+    display: grid; place-items: center; border-radius: 50%;
+    font-family: Georgia, serif; font-weight: 700; margin-bottom: 14px;
+  }
+  .footer-bottom {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    font-size: 12px;
+    color: #9CA3AF;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid, .service-grid, .contact-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 24px; }
+    .hero-title { font-size: 38px; }
+    .news-item { grid-template-columns: 1fr; gap: 6px; }
+    .global-nav { display: none; }
   }
 </style>
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="#">HOME</a><a href="#">ABOUT</a><a href="#">SHOP</a><a href="#">CONTACT</a>
-    </nav>
-    <div class="logo" aria-hidden="true">V</div>
-    <div class="cart-btn" aria-label="cart">&#9112;</div>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="/" class="brand" aria-label="밴쿠버 시그니처">
+        <span class="brand-mark">V</span>
+        <span class="brand-name">VANCOUVER Signature</span>
+      </a>
+      <nav class="global-nav" aria-label="주요메뉴">
+        <a href="#about">브랜드</a>
+        <a href="#services">사업영역</a>
+        <a href="#news">소식</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <a class="btn" href="#contact">문의하기</a>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-left">
-      <h1>LOREM<br>IPS</h1>
-      <div class="shop-btn" role="button" tabindex="0">Shop Now</div>
-      <p class="meta">EST. 2025</p>
-    </div>
-    <div class="hero-center">
-      <div class="model" aria-label="model image"></div>
-      <div class="script-overlay">Signature</div>
-    </div>
-    <div class="hero-right">
-      <strong>VAN</strong>
-      <small>COUVER</small>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Labore et dolore magna aliqua. Ut enim ad minim.</p>
-    </div>
-  </section>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">
+            더 가까이,<br>
+            <span class="blue">더 정확하게.</span>
+          </h1>
+          <p class="hero-lead">
+            밴쿠버 시그니처는 모던 클래식의 감성을 일상에 담아내는 브랜드입니다.
+            심플하지만 확실한 존재감으로, 가장 기본적인 것부터 다시 디자인합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">서비스 보기</a>
+            <a class="btn" href="#about">브랜드 스토리</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="히어로 비주얼">
+          <span class="hero-meta">EST. 2025</span>
+        </div>
+      </div>
+    </section>
 
-  <div class="marquee" aria-hidden="true">
-    <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span> / <span>COLLECTION</span>
-  </div>
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">우리가 만드는 것</h2>
+          <p class="section-desc">
+            불필요한 장식을 걷어내고 본질에 집중합니다.
+            세 가지 핵심 영역에서 브랜드 가치를 만듭니다.
+          </p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="label">PRODUCT A</span>
+            <h3 class="name">시그니처 아이템</h3>
+            <p class="text">
+              매 시즌 컨셉을 하나의 아이템으로 압축하는 메인 컬렉션입니다.
+            </p>
+          </article>
+          <article class="service-card">
+            <span class="label">PRODUCT B</span>
+            <h3 class="name">데일리 웨어</h3>
+            <p class="text">
+              일상에서도 부담 없이 입을 수 있는 심플한 실루엣과 소재를 제안합니다.
+            </p>
+          </article>
+          <article class="service-card">
+            <span class="label">PRODUCT C</span>
+            <h3 class="name">캡슐 라인</h3>
+            <p class="text">
+              특정 테마나 기간으로만 공개하는 리미티드 컬렉션입니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <section class="product-grid">
-    <div class="grid-card">
-      <h3>/ PRODUCT A</h3>
-      <div class="card-img" style="background:#f5f5f5"></div>
-      <div class="plus">+</div>
-    </div>
-    <div class="grid-card">
-      <h3>/ PRODUCT B</h3>
-      <div class="card-img" style="background:#f5f5f5"></div>
-      <div class="plus">+</div>
-    </div>
-    <div class="grid-card">
-      <h3>/ PRODUCT C</h3>
-      <div class="card-img" style="background:#f5f5f5"></div>
-      <div class="plus">+</div>
-    </div>
-    <div class="grid-card">
-      <h3>/ QUALITY</h3>
-      <div class="card-img" style="background:#e8dfc4"></div>
-      <div class="plus">+</div>
-    </div>
-    <div class="grid-card">
-      <h3>/ LOOKBOOK</h3>
-      <div class="card-img" style="background:#222"></div>
-      <div class="plus">+</div>
-    </div>
-  </section>
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" aria-label="브랜드 스토리 이미지"></div>
+        <div class="about-body">
+          <h3><em>Le Petit Bleu CAFÉ</em>에서 시작된 감성</h3>
+          <div class="script">Vancouver<br>Signature</div>
+          <p>
+            밴쿠버의 일상에서 발견한 작은 신호를 디자인으로 옮깁니다.
+            브랜드 이름에 담긴 시그니처는 단순히 로고가 아니라,
+            일관된 태도와 품질에 대한 약속입니다.
+          </p>
+          <p style="margin-top:14px;">
+            우리는 군더더기 없는 구성, 명확한 컬러 시스템, 반복 가능한 구조를 추구합니다.
+            그래서 처음 만나는 사람도 쉽게 이해하고 오래 기억할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <div class="marquee" aria-hidden="true">
-    <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span> / <span>ABOUT US</span>
-  </div>
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">소식</h2>
+          <p class="section-desc">
+            새로운 컬렉션, 협업, 브랜드 업데이트를 전합니다.
+          </p>
+        </div>
+        <div class="news-list">
+          <a class="news-item" href="#">
+            <span class="date">2025.06.01</span>
+            <span class="title">2025 S/S 시그니처 캡슐 컬렉션 공개</span>
+            <span class="tag">NEWS</span>
+          </a>
+          <a class="news-item" href="#">
+            <span class="date">2025.05.12</span>
+            <span class="title">밴쿠버 시그니처 공식 온라인 스토어 오픈</span>
+            <span class="tag">SHOP</span>
+          </a>
+          <a class="news-item" href="#">
+            <span class="date">2025.04.03</span>
+            <span class="title">로컬 크리에이터와 함께하는 콜라보레이션 예고</span>
+            <span class="tag">COLLAB</span>
+          </a>
+          <a class="news-item" href="#">
+            <span class="date">2025.03.18</span>
+            <span class="title">브랜드 아이덴티티 업데이트 안내</span>
+            <span class="tag">NOTICE</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <section class="brand">
-    <div class="brand-img"><div class="cap-thumb"></div></div>
-    <div class="brand-text">
-      <h2><span class="blue">BRAND</span> STORY</h2>
-      <p>Le Petit Bleu CAFÉ. Vancouver에서 시작된 감성을 담아, 일상에 스며드는 심플함을 전달합니다.</p>
-      <div class="script">VANCOUVER<br>Signature</div>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
-      <div class="shop-btn" role="button" tabindex="0">Shop Now</div>
-    </div>
-  </section>
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">문의</h2>
+          <p class="section-desc">
+            제휴, 납품, 대관 등 업무 문의를 기다립니다.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>BRAND</h4>
+            <p>
+              VANCOUVER Signature<br>
+              Le Petit Bleu CAFÉ in Vancouver
+            </p>
+          </div>
+          <div class="contact-card">
+            <h4>CONTACT</h4>
+            <p>
+              hello@vancouver-signature.kr<br>
+              +82 2-000-0000<br>
+              Vancouver, BC / Seoul, KR
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <section class="featured">
-    <div class="featured-text">
-      <h2>FEATURED<span style="color:#1E4DB7;float:right">LOOKS</span></h2>
-      <div class="item-name">New Arrival</div>
-      <p style="font-size:13px;color:#444;line-height:1.8">
-        이번 시즌의 핵심 아이템을 만나보세요. 모던 클래식의 감성을 한 벌에 담았습니다.
-      </p>
-    </div>
-    <div class="featured-img" aria-label="featured model"></div>
-  </section>
-
-  <footer>
-    <div>
-      <div class="footer-logo">V</div>
-      <p style="color:#aaa;line-height:1.7;margin-top:10px">Vancouver Signature<br>© 2025 All rights reserved.</p>
-    </div>
-    <div>
-      <h4>STORIES</h4>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Shop</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>CONTACT</h4>
-      <ul>
-        <li>Le Petit Bleu CAFÉ</li>
-        <li>Vancouver, BC</li>
-        <li>(604) 000-0000</li>
-        <li>hello@vancouver.ca</li>
-      </ul>
-    </div>
-    <div>
-      <h4>SOCIALS</h4>
-      <ul>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Facebook</a></li>
-        <li><a href="#">Email</a></li>
-        <li><a href="#">Phone</a></li>
-      </ul>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-mark">V</div>
+          <p style="font-size:13px;color:#9CA3AF;line-height:1.7">
+            브랜드 본질에 집중하는<br/>밴쿠버 시그니처.
+          </p>
+        </div>
+        <div>
+          <h5>MENU</h5>
+          <ul>
+            <li><a href="#home">홈</a></li>
+            <li><a href="#about">브랜드</a></li>
+            <li><a href="#services">사업영역</a></li>
+            <li><a href="#news">소식</a></li>
+            <li><a href="#contact">문의</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>SERVICE</h5>
+          <ul>
+            <li><a href="#">시그니처 아이템</a></li>
+            <li><a href="#">데일리 웨어</a></li>
+            <li><a href="#">캡슐 라인</a></li>
+            <li><a href="#">협업 문의</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>INFO</h5>
+          <ul>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+            <li><a href="#">운영정책</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 VANCOUVER Signature. All rights reserved.
+      </div>
     </div>
   </footer>
 </body>
